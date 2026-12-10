@@ -83,7 +83,7 @@ Web search is not implemented; no web-search state is exported.
 ## Verify
 
 ```powershell
-backend\venv\Scripts\python.exe -m pytest tests -q --basetemp tests\.pytest-tmp
+backend\.venv\Scripts\python.exe -m pytest tests -q --basetemp tests\.pytest-tmp
 Set-Location frontend
 npm run lint
 npm run build
