@@ -72,18 +72,27 @@ uses SQLite's connection-level `query_only` guard.
 
 Web search is not implemented; no web-search state is exported.
 
+## Evaluation exports
+
+`evaluation/` contains sample conversation PDFs created with the same exporter
+used by the app. The table example checks exact joined revenue and a follow-up
+question, and includes the rendered chart and SQL citations. The document
+example compares three dated policy versions and cites each source location.
+See [evaluation/README.md](evaluation/README.md) for expected values and scope.
+
 ## Known limitations and next improvements
 
 - LLM-generated SQL can still misunderstand a natural-language request or infer an inappropriate relationship. The database result is exact for the displayed SQL, but that does not mathematically prove the query matches the user's intent. Review the displayed query, especially for unfamiliar uploaded schemas.
 - Version fallback uses indexed document-family dates and lexical relevance. A latest-version passage phrased with different words can be missed; evaluate retrieval with the target document corpus.
 - Citation validation checks marker presence and numeric support, not full semantic entailment between every claim and its cited passage. A future improvement is a claim-level verifier with deterministic rejection on unsupported claims.
 - Scanned PDFs require OCR, which is not included.
-- Add representative exported conversations under `evaluation/` and publish the repository with reviewer access before submission.
+- The exported examples are deterministic reference conversations, not transcripts of live Gemini runs. Add automated end-to-end cases for paraphrased questions and adversarial document versions.
+- Scanned PDFs require OCR, which is not included.
 
 ## Verify
 
 ```powershell
-backend\.venv\Scripts\python.exe -m pytest tests -q --basetemp tests\.pytest-tmp
+python -m pytest tests -q
 Set-Location frontend
 npm run lint
 npm run build

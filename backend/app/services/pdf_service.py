@@ -13,6 +13,7 @@ from reportlab.platypus import (
     Spacer,
     HRFlowable,
     Flowable,
+    KeepTogether,
 )
 from reportlab.graphics.shapes import Drawing, Wedge
 from reportlab.graphics import renderPDF
@@ -415,15 +416,15 @@ def create_conversation_pdf(chat, messages):
         # Include chart directly after the assistant's response.
         if role == "assistant" and isinstance(chart_data, dict):
             story.append(
-                Paragraph(
-                    escape(str(chart_data.get("title", "Chart"))),
-                    chart_heading_style
-                )
+                KeepTogether([
+                    Paragraph(
+                        escape(str(chart_data.get("title", "Chart"))),
+                        chart_heading_style,
+                    ),
+                    ConversationChart(chart_data),
+                    Spacer(1, 5),
+                ])
             )
-            story.append(
-                ConversationChart(chart_data)
-            )
-            story.append(Spacer(1, 5))
 
         # Citations
         if role == "assistant" and citations:
