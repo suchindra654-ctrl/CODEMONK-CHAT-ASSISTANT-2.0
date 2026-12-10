@@ -75,7 +75,7 @@ Web search is not implemented; no web-search state is exported.
 ## Known limitations and next improvements
 
 - LLM-generated SQL can still misunderstand a natural-language request or infer an inappropriate relationship. The database result is exact for the displayed SQL, but that does not mathematically prove the query matches the user's intent. Review the displayed query, especially for unfamiliar uploaded schemas.
-- Version fallback is based on indexed document-family metadata and semantic relevance. A relevant latest-version passage that is missed by retrieval can affect whether an older passage is selected; evaluate this behavior with the target document corpus.
+- Version fallback uses indexed document-family dates and lexical relevance. A latest-version passage phrased with different words can be missed; evaluate retrieval with the target document corpus.
 - Citation validation checks marker presence and numeric support, not full semantic entailment between every claim and its cited passage. A future improvement is a claim-level verifier with deterministic rejection on unsupported claims.
 - Scanned PDFs require OCR, which is not included.
 - Add representative exported conversations under `evaluation/` and publish the repository with reviewer access before submission.
